@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes bottle-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-6px) rotate(-3deg); }
+  40% { transform: translateX(6px) rotate(3deg); }
+  60% { transform: translateX(-4px) rotate(-2deg); }
+  80% { transform: translateX(4px) rotate(2deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes ripple-pulse {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  70% { transform: scale(1.12); opacity: 0.25; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+@keyframes bubble-rise {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  25% { opacity: 0.65; }
+  100% { transform: translateY(-28px) scale(1.1); opacity: 0; }
+}
+
+@keyframes hint-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.04); }
+}
+
+@keyframes celebrate-pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  65% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-bottle-shake {
+  animation: bottle-shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-float-slow {
+  animation: float-slow 4.2s ease-in-out infinite;
+}
+
+.animate-hint-bounce {
+  animation: hint-bounce 1s ease-in-out infinite;
+}
+
+.animate-celebrate-pop {
+  animation: celebrate-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-bubble {
+  animation: bubble-rise 2.4s ease-in infinite;
+}
+
+@keyframes sprite-pop {
+  0% { transform: scale(0.86); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes sprite-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes drop-fall {
+  0% { transform: translateY(-6px) scale(0.85); opacity: 0; }
+  25% { opacity: 1; }
+  85% { opacity: 0.95; }
+  100% { transform: translateY(34px) scale(0.95); opacity: 0; }
+}
+
+.animate-sprite-pop {
+  animation: sprite-pop 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-sprite-float {
+  animation: sprite-float 3.2s ease-in-out infinite;
+}
+
+.animate-drop-fall {
+  animation: drop-fall 1.15s cubic-bezier(0.45, 0, 0.75, 0.75) infinite;
+}
+
+.animate-drop-fall-delayed {
+  animation: drop-fall 1.15s cubic-bezier(0.45, 0, 0.75, 0.75) 0.55s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-hint-bounce,
+  .animate-bubble,
+  .animate-bottle-shake,
+  .animate-sprite-pop,
+  .animate-sprite-float,
+  .animate-drop-fall,
+  .animate-drop-fall-delayed {
+    animation: none !important;
+  }
+}
+
+/* Custom sleek scrollbar for modals */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+}

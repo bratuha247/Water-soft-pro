@@ -1,0 +1,19 @@
+{
+	"appId": "com.watersortpro.game",
+	"appName": "Water Sort Pro",
+	"webDir": "dist",
+	"bundledWebRuntime": false,
+	"server": {
+		"androidScheme": "https"
+	},
+	"plugins": {
+		"AdMob": {
+			"appIdAndroid": "ca-app-pub-9868489587964333~9104199827",
+			"initializeForTesting": false
+		},
+		"SplashScreen": {
+			"launchShowDuration": 1200,
+			"backgroundColor": "#071526"
+		}
+	}
+}
